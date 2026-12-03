@@ -10,11 +10,14 @@
         Dictionary<string, Action> cmd = Cmd_list();
 
         Console.WriteLine("--- ENTERED - ShellV ---");
+
         do
         {
             Console.Write("shV>> ");
-            user_Input = Console.ReadLine();
-            if(user_Input != String.Empty)
+
+            user_Input = Console.ReadLine() ?? String.Empty;
+
+            if (user_Input.Trim() != String.Empty)
             {
                 command = Parser(user_Input);
                 try
@@ -32,6 +35,7 @@
             }
         }
         while (!user_exits);
+
         Console.WriteLine("--- EXITED - ShellV ---");
 
         Console.ReadKey();
