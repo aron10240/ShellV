@@ -1,9 +1,11 @@
 ﻿class Program
 {
+    private static bool user_exits = false;
+
     static void Main(string[] args)
     {
-        String user_Input;
-        String[] command;
+        string user_Input;
+        string[] command;
 
         Dictionary<string, Action> cmd = Cmd_list();
 
@@ -12,19 +14,24 @@
         {
             Console.Write("shV>> ");
             user_Input = Console.ReadLine();
-
-            command = Parser(user_Input);
-            try
+            if(user_Input != String.Empty)
             {
-                cmd[command[0]]();
+                command = Parser(user_Input);
+                try
+                {
+                    cmd[command[0]]();
+                }
+                catch (KeyNotFoundException)
+                {
+                    Console.WriteLine("Command not found: " + command[0]);
+                }
             }
-            catch (KeyNotFoundException)
+            else
             {
-                Console.WriteLine("Command not found: " + command[0]);
+                Console.WriteLine("Type in a Command");
             }
-
         }
-        while (user_Input != "exit");
+        while (!user_exits);
         Console.WriteLine("--- EXITED - ShellV ---");
 
         Console.ReadKey();
@@ -34,6 +41,7 @@
     {
         Dictionary<string, Action> cmd_list = new Dictionary<string, Action>
         {
+            {"exit", Cmd_exit},
             {"ls", Cmd_ls},
             {"cd", Cmd_cd}
         };
@@ -48,6 +56,10 @@
     private static void Cmd_cd()
     {
         Console.WriteLine("USER-COMMAND: cd");
+    }
+    private static void Cmd_exit()
+    {
+        user_exits = true;
     }
 
     private static String[] Parser(String input)
