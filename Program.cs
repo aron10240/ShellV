@@ -1,75 +1,74 @@
-﻿class Program
+﻿using ShellV;
+
+namespace ShellV
 {
-    private static bool user_exits = false;
-
-    static void Main(string[] args)
+    class Program
     {
-        string user_Input;
-        string[] command;
+        private static bool user_exits = false;
 
-        Dictionary<string, Action> cmd = Cmd_list();
+        private static Commands commands = new Commands();
 
-        Console.WriteLine("--- ENTERED - ShellV ---");
-
-        do
+        static void Main(string[] args)
         {
-            Console.Write("shV>> ");
+            string user_Input;
+            string[] command;
 
-            user_Input = Console.ReadLine() ?? String.Empty;
+            Dictionary<string, Action> cmd = Cmd_list();
 
-            if (user_Input.Trim() != String.Empty)
+            Console.WriteLine("--- ENTERED - ShellV ---");
+
+            do
             {
-                command = Parser(user_Input);
-                try
+                Console.Write("shV>> ");
+
+                user_Input = Console.ReadLine() ?? String.Empty;
+
+                if (user_Input.Trim() != String.Empty)
                 {
-                    cmd[command[0]]();
+                    command = Parser(user_Input);
+                    try
+                    {
+                        cmd[command[0]]();
+                    }
+                    catch (KeyNotFoundException)
+                    {
+                        Console.WriteLine("Command not found: " + command[0]);
+                    }
                 }
-                catch (KeyNotFoundException)
+                else
                 {
-                    Console.WriteLine("Command not found: " + command[0]);
+                    Console.WriteLine("Type in a Command");
                 }
             }
-            else
-            {
-                Console.WriteLine("Type in a Command");
-            }
+            while (!user_exits);
+
+            Console.WriteLine("--- EXITED - ShellV ---");
+
+            Console.ReadKey();
         }
-        while (!user_exits);
 
-        Console.WriteLine("--- EXITED - ShellV ---");
-
-        Console.ReadKey();
-    }
-
-    private static Dictionary<string, Action> Cmd_list()
-    {
-        Dictionary<string, Action> cmd_list = new Dictionary<string, Action>
+        private static Dictionary<string, Action> Cmd_list()
+        {
+            Dictionary<string, Action> cmd_list = new Dictionary<string, Action>
         {
             {"exit", Cmd_exit},
-            {"ls", Cmd_ls},
-            {"cd", Cmd_cd}
+            {"ls", commands.Cmd_ls},
+            {"cd", commands.Cmd_cd}
         };
 
-        return cmd_list;
-    }
+            return cmd_list;
+        }
 
-    private static void Cmd_ls()
-    {
-        Console.WriteLine("USER-COMMAND: ls");
-    }
-    private static void Cmd_cd()
-    {
-        Console.WriteLine("USER-COMMAND: cd");
-    }
-    private static void Cmd_exit()
-    {
-        user_exits = true;
-    }
+        private static void Cmd_exit()
+        {
+            user_exits = true;
+        }
 
-    private static String[] Parser(String input)
-    {
-        String[] content = new String[2];
-        content = input.Split(' ');
-        return content;
+        private static String[] Parser(String input)
+        {
+            String[] content = new String[2];
+            content = input.Split(' ');
+            return content;
+        }
     }
 }
