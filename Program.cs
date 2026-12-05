@@ -8,12 +8,12 @@ namespace ShellV
 
         private static Commands commands = new Commands();
 
-        static void Main(string[] args)
+        static void Main()
         {
-            string user_Input;
-            string[] command;
+            string user_Input; 
+            string[] user_command;
 
-            Dictionary<string, Action> cmd = Cmd_list();
+            Dictionary<string, Action<string[]>> cmd = Cmd_list();
 
             Console.WriteLine("--- ENTERED - ShellV ---");
 
@@ -25,14 +25,14 @@ namespace ShellV
 
                 if (user_Input.Trim() != String.Empty)
                 {
-                    command = Parser(user_Input);
+                    user_command = Parser(user_Input);
                     try
                     {
-                        cmd[command[0]]();
+                        cmd[user_command[0]](user_command);
                     }
                     catch (KeyNotFoundException)
                     {
-                        Console.WriteLine("Command not found: " + command[0]);
+                        Console.WriteLine("Command not found: " + user_command[0]);
                     }
                 }
                 else
@@ -47,23 +47,21 @@ namespace ShellV
             Console.ReadKey();
         }
 
-        private static Dictionary<string, Action> Cmd_list()
+        private static Dictionary<string, Action<string[]>> Cmd_list()
         {
-            Dictionary<string, Action> cmd_list = new Dictionary<string, Action>
-        {
-            {"exit", Cmd_exit},
-            {"ls", commands.Cmd_ls},
-            {"cd", commands.Cmd_cd}
-        };
-
+            Dictionary<string, Action<string[]>> cmd_list = new Dictionary<string, Action<string[]>>
+            {
+                {"exit", Cmd_exit},
+                {"ls", commands.Cmd_ls},
+                {"cd", commands.Cmd_cd}
+            };
             return cmd_list;
         }
 
-        private static void Cmd_exit()
+        private static void Cmd_exit(String[] args)
         {
             user_exits = true;
         }
-
         private static String[] Parser(String input)
         {
             String[] content = new String[2];
