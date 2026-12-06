@@ -9,6 +9,8 @@
 
         public void Cmd_cd(String[] args)
         {
+            args = args.Where(a => a != string.Empty).ToArray();
+
             if (args.Length > 1)
             {
                 string target = String.Join(" ", args, 1, args.Length - 1);
