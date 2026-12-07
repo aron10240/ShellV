@@ -4,7 +4,17 @@
     {
         public void Cmd_ls(String[] args)
         {
-            Console.WriteLine("USER-COMMAND: ls");
+            string path = Directory.GetCurrentDirectory();
+
+            foreach (string folder in Directory.GetDirectories(path))
+            {
+                Console.WriteLine("folder>> " + Path.GetFileName(folder) + "\\");
+            }
+
+            foreach (string file in Directory.GetFiles(path))
+            {
+                Console.WriteLine("file>> " + Path.GetFileName(file));
+            }
         }
 
         public void Cmd_cd(String[] args)
