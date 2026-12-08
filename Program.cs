@@ -53,7 +53,8 @@ namespace ShellV
             {
                 {"exit", Cmd_exit},
                 {"ls", commands.Cmd_ls},
-                {"cd", commands.Cmd_cd}
+                {"cd", commands.Cmd_cd},
+                {"read", commands.Cmd_read}
             };
             return cmd_list;
         }

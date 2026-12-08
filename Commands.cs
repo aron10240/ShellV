@@ -16,6 +16,29 @@
                 Console.WriteLine("file>> " + Path.GetFileName(file));
             }
         }
+        public void Cmd_read(String[] args)
+        {
+            string target = String.Join(" ", args, 1, args.Length - 1);
+            string file = Path.GetFullPath(target);
+
+            if (!File.Exists(file))
+            {
+                Console.WriteLine("File not found: " + target);
+                return;
+            }
+
+            try
+            {
+                foreach (string line in File.ReadLines(file))
+                {
+                    Console.WriteLine(line);
+                }
+            }
+            catch (UnauthorizedAccessException)
+            {
+                Console.WriteLine("Access denied: " + target);
+            }
+        }
 
         public void Cmd_cd(String[] args)
         {
