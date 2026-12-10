@@ -2,7 +2,7 @@
 {
     class Commands
     {
-        public void Cmd_ls(String[] args)
+        public void Cmd_list(String[] args)
         {
             string path = Directory.GetCurrentDirectory();
 

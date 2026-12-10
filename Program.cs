@@ -13,7 +13,7 @@ namespace ShellV
             string user_Input; 
             string[] user_command;
 
-            Dictionary<string, Action<string[]>> cmd = Cmd_list();
+            Dictionary<string, Action<string[]>> cmd = Cmd_directory();
 
             Console.WriteLine("--- ENTERED - ShellV ---");
 
@@ -47,16 +47,16 @@ namespace ShellV
             Console.ReadKey();
         }
 
-        private static Dictionary<string, Action<string[]>> Cmd_list()
+        private static Dictionary<string, Action<string[]>> Cmd_directory()
         {
-            Dictionary<string, Action<string[]>> cmd_list = new Dictionary<string, Action<string[]>>
+            Dictionary<string, Action<string[]>> cmd_directory = new Dictionary<string, Action<string[]>>
             {
                 {"exit", Cmd_exit},
-                {"ls", commands.Cmd_ls},
+                {"list", commands.Cmd_list},
                 {"cd", commands.Cmd_cd},
                 {"read", commands.Cmd_read}
             };
-            return cmd_list;
+            return cmd_directory;
         }
 
         private static void Cmd_exit(String[] args)
